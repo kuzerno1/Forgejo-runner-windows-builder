@@ -13,7 +13,7 @@ on:
       tag:
         description: 'Forgejo Runner tag to build (vX.Y.Z)'
         type: string
-        default: v13.2.1
+        default: v13.3.0
       goal:
         description: 'Goal of run'
         type: choice

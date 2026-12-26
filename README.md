@@ -9,9 +9,9 @@
 A Windows-compiled version of the Forgejo Runner, providing a pre-built binary for executing Forgejo Actions workflows on Windows systems. 
 This repository offers convenient downloads for users seeking a straightforward installation without the need for manual compilation.
 
-## Status: experimental community build (Runner v13.2.1, Windows amd64, host jobs)
+## Status: experimental community build (Runner v13.3.0, Windows amd64, host jobs)
 
-Upstream only supports Linux; this build is unofficial. The `Build Release` workflow (manual dispatch, defaults: tag `v13.2.1`, goal `draft`) builds the unmodified upstream tag for **Windows amd64** only and runs:
+Upstream only supports Linux; this build is unofficial. The `Build Release` workflow (manual dispatch, defaults: tag `v13.3.0`, goal `draft`) builds the unmodified upstream tag for **Windows amd64** only and runs:
 
 - the upstream `./internal/...` and `./act/...` Go tests on Windows (`test-runner` and `test-act`);
 - an end-to-end test (`test-e2e`, [`e2e/run.ps1`](e2e/run.ps1)) against throwaway **Forgejo 15.0.12 (LTS) and 17.0.1** servers: it creates a repository-level runner through the API, connects the built `.exe` via `server.connections` with label `windows:host` and its own `host.workdir_parent`, cancels a running job (run must end `cancelled`, the step's process must be gone), then runs [`e2e/smoke.yml`](e2e/smoke.yml): `actions/checkout@v4`, the default shell (`pwsh`), `shell: powershell` (Windows PowerShell 5.1), `dotnet --version`, a job summary (checked on 17 only: Forgejo 15 does not show job summaries), and `forgejo/upload-artifact@v4` → `forgejo/download-artifact@v4` in a second job.
